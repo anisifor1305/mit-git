@@ -2,16 +2,22 @@
 
 using namespace std;
 
-int fib(int num) {
-    if (num <= 1){
-        return 0;
+void fib(int num) {
+    if (num >= 1) cout << 0 << endl;
+    if (num >= 2) cout << 1 << endl;
+
+    int pr1 = 0;
+    int pr2 = 1; 
+
+    for (int i = 3; i <= num; i++) {
+        int temp = pr1 + pr2;
+        cout << temp << endl;
+        pr1 = pr2;
+        pr2 = temp;
     }
-    if (num == 2){
-        return 1;
-    }
-    return fib(num - 1) + fib(num - 2);
 }
+
 int main(){
     cout << "Hello world" << endl;
-    cout << fib(10) << endl;
+    fib(10);
 }
